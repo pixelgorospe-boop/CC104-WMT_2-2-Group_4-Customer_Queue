@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Shake - Queue Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">THE LITTLE SHAKE SHOP</p>
+        <h1>Customer Shake</h1>
+        <p class="tagline">Serve every customer in the order they arrive.</p>
+      </div>
+      <section class="progress-card" aria-label="Game progress">
+        <span class="progress-label">Customers served</span>
+        <strong id="served-count">0 / 10</strong>
+        <span class="progress-label">Waiting: <b id="waiting-count">0</b></span>
+        <span id="lives" class="lives" aria-label="3 of 3 lives left"></span>
+      </section>
+    </header>
+
+    <section class="shop-scene" aria-label="Milkshake shop">
+      <div class="awning">FRESH SHAKES</div>
+      <div id="street" class="street">
+        <p class="eyebrow">ENQUEUE: CUSTOMERS WALK IN ON THEIR OWN. FIRST IN LINE IS SERVED NEXT</p>
+        <ol id="customer-list" class="customer-list" aria-live="polite"></ol>
+        <p id="empty-line" class="empty-line">The line is empty. A customer will walk in soon.</p>
+      </div>
+      <div class="counter-top">ORDER HERE</div>
+      <div class="counter-front"></div>
+    </section>
+
+    <section class="panel service-panel" aria-label="Queue game">
+      <p class="eyebrow">PEEK</p>
+      <h2>At the counter</h2>
+      <div id="next-customer" class="next-customer" aria-live="polite">
+        <span class="cup-icon" aria-hidden="true">🥤</span>
+        <p class="empty-next">No customer yet</p>
+      </div>
+
+      <h2 class="menu-title">Drink menu</h2>
+      <p class="menu-hint">Click and drag the cup that matches the order onto the first customer or the counter. Rush customers (⚡) lose patience faster. Each customer who leaves costs one heart.</p>
+      <div id="drink-menu" class="drink-menu"></div>
+
+      <button id="restart-button" class="restart-button" type="button">Restart game</button>
+    </section>
+
+    <p id="activity-message" class="activity-message" role="status" aria-live="polite">Customers walk in on their own. Drag the matching drink to the first customer before time runs out!</p>
+    
+    <section id="completion-message" class="completion-message" aria-live="polite" hidden>
+      <p class="celebration-stars" aria-hidden="true">✨ 🥤 ✨</p>
+      <strong>Shift complete!</strong>
+      <span id="completion-summary">You served all your customers in FIFO order. Great work!</span>
+      <span id="achievement-badge" class="achievement-badge">CUSTOMERS SERVED</span>
+      <span>Restart the game when you are ready for another shift.</span>
+    </section>
+
+    <section id="gameover-message" class="completion-message gameover-message" aria-live="polite" hidden>
+      <p class="celebration-stars" aria-hidden="true">🖤 🖤 🖤</p>
+      <strong>Out of hearts!</strong>
+      <span>Too many customers left without a shake. Restart to try another shift.</span>
+    </section>
+    <footer>Queue rule: First In, First Out (FIFO)</footer>
+  </main>
+</body>
+</html>
