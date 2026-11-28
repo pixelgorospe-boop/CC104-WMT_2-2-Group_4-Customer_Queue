@@ -241,6 +241,7 @@ function updateDisplay(newCustomerNumber = null) {
       arrivingSide = customer.side;
     }
   }
+  
  // B. Walk-in animation. Si JavaScript ang nagko-compute kung saan magsisimula ang customer, tapos CSS na ang gagalaw.
   // Konektado sa style.css: .is-arriving, --from-x, --arrive-s, --bobs, @keyframes customer-arrives
   if (arrivingCard) {
@@ -254,4 +255,19 @@ function updateDisplay(newCustomerNumber = null) {
     arrivingCard.style.setProperty("--arrive-s", `${seconds}s`);
     arrivingCard.style.setProperty("--bobs", Math.ceil(seconds / 0.25));
     arrivingCard.classList.add("is-arriving");
+  }
+
+  // C. Counter box: peek() ang tumitingin kung sino ang una sa pila, hindi niya tinatanggal.
+  const nextCustomer = customerQueue.peek();
+  nextCustomerBox.textContent = "";
+  if (nextCustomer === null) {
+    const cup = makeElement("span", "cup-icon", "🥤");     // style.css: .cup-icon
+    cup.setAttribute("aria-hidden", "true");
+    nextCustomerBox.append(cup, makeElement("p", "empty-next", "No customer yet"));
+  } else {
+    const numberText = makeElement("p", "next-number", `Customer #${nextCustomer.number}`);
+    const flavorText = makeElement("p", "next-flavor", `${findFlavor(nextCustomer.flavor).emoji} ${nextCustomer.flavor}`);
+    const timeText = makeElement("p", "next-time");        // updateTimerDisplay ang maglalagay ng laman nito
+    nextCustomerBox.append(makeAvatar(nextCustomer.avatar, 56), numberText, flavorText, timeText);
+    updateTimerDisplay(nextCustomer);
   }
