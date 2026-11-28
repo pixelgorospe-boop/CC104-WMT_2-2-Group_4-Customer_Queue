@@ -528,3 +528,31 @@ function markDropTargets(on) {
   const firstCard = customerList.firstElementChild;
   if (firstCard) firstCard.classList.toggle("drop-ready", on);
 }
+
+// ---- 12. RESTART AND START-UP ----
+// Restart: nire-reset lahat, ini-redraw ang screen, at sinisimulan ulit ang mga arrival.
+function restartGame() {
+  clearTimeout(arrivalTimer);
+  arrivalTimer = null;
+  const leavingCards = street.querySelectorAll(".is-leaving");   // tinatanggal ang mga natirang walk-out na kopya
+  for (let i = 0; i < leavingCards.length; i++) leavingCards[i].remove();
+  customerQueue.customers = [];
+  nextCustomerNumber = 1;
+  servedCount = 0;
+  missedCount = 0;
+  lives = LIVES;
+  gameComplete = false;
+  gameOver = false;
+  activityMessage.textContent = "Customers walk in on their own. Drag the matching drink to the first customer before time runs out!";
+  updateDisplay();
+  scheduleArrival(FIRST_ARRIVAL_MS);
+}
+
+// HTML -> JavaScript. Walang parentheses sa pangalan ng function para tatakbo lang pag na-click, hindi agad.
+restartButton.addEventListener("click", restartGame);
+
+// START-UP. Dapat nasa pinakababa ng file ang mga linyang ito.
+buildDrinkMenu();                         // iguhit ang mga cup
+updateDisplay();                          // iguhit ang walang laman na simula ng screen
+scheduleArrival(FIRST_ARRIVAL_MS);        // papasok ang unang customer after 1 second
+setInterval(tick, TICK_MS);               // tumutunog ang patience timer every 0.1 second
