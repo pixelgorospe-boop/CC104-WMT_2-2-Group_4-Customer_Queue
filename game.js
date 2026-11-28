@@ -289,3 +289,22 @@ function updateDisplay(newCustomerNumber = null) {
 
   printQueueToConsole();
 }
+
+// Timer bar at seconds lang ang ina-update dito, para hindi na uulitin gawin lahat ng cards every tick.
+function updateTimerDisplay(front) {
+  const ratio = Math.max(0, front.timeLeft / front.patience);
+  const card = customerList.firstElementChild;                // yung unang card sa pila
+  if (card) {
+    const fill = card.querySelector(".timer-fill");           // hinahanap yung bar sa loob ng card
+    if (fill) {
+      fill.style.width = `${ratio * 100}%`;
+      fill.classList.toggle("is-low", ratio < 0.3);
+    }
+  }
+  const timeText = nextCustomerBox.querySelector(".next-time");
+  if (timeText) {
+    const seconds = Math.ceil(front.timeLeft / 1000);
+    timeText.textContent = `${front.rushing ? "⚡ Rush! " : "⏱ "}${seconds}s left`;
+    timeText.classList.toggle("is-low", ratio < 0.3);
+  }
+}
