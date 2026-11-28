@@ -1,0 +1,237 @@
+// QUEUE CLASS 
+class Queue {
+    constructor() {
+        this.customers = [];
+    }
+    enqueue(customer) {
+        this.customers.push(customer);
+    }
+    dequeue() {
+       if (this.isEmpty()) return null;
+       return this.customers.shift();
+    }
+    peek() {
+      if (this.isEmpty()) return null;
+      return this.customers[0]; 
+    }
+    isEmpty() {
+      return this.customers.length === 0;
+    }
+    size() {
+     return this.customers.length;
+    }
+}
+/* //Class QUEUE TESTING
+const testing1 = new Queue();
+testing1.enqueue("Customer1")
+testing1.enqueue("Customer2")
+
+console.log(testing1.peek())
+console.log(testing1.dequeue())
+console.log(testing1.size())
+console.log(testing1.dequeue())
+console.log(testing1.dequeue()) */
+
+// YUNG SETTINGS NIYA
+//10 lang kaylangan
+const GOAL = 10;
+//3 LIVES LANG 
+const LIVES = 3; 
+// time ng pagpasok 4 SECS
+const ARRIVAL_MS = 4000;
+// fIRST ARRIVAL
+const FIRST_ARRIVAL_MS = 1000;
+//MAX NG WAITING CUSTTOMER
+const MAX_WAITING = 6;
+// time ng walking
+const LEAVE_MS = 700;
+const TICK_MS = 100;
+// yUNG NAGMAMADALI
+const RUSH_CHANCE = 0.35;
+//TIME NG WAITING NIYA
+const RUSH_PATIENCE_MS = 8000;
+//nORMAL WAIT
+const NORMAL_PATIENCE_MS = 16000;
+
+const SIDES = ["left", "middle", "right"];
+
+//Flavor,emoji, and the color the cup will take in css  later
+const FLAVORS = [
+  { name: "Buko Shake",       emoji: "🥥", color: "#f3f0e2" },
+  { name: "Avocado Shake",    emoji: "🥑", color: "#a9cf7d" },
+  { name: "Chocolate Shake",  emoji: "🍫", color: "#8a5a3c" },
+  { name: "Ube Shake",        emoji: "🍇", color: "#b48ad6" },
+  { name: "Mango Shake",      emoji: "🥭", color: "#ffc93c" },
+  { name: "Strawberry Shake", emoji: "🍓", color: "#ff8fa3" },
+  { name: "Melon Shake",      emoji: "🍈", color: "#b6e8b0" }
+];
+
+// YUNG VARIABLES NA PWEDE MAGALAW HABANG NILALARO
+const customerQueue = new Queue();
+//Tinitigna niya yung mga customer num, increement 1 kada customer
+let nextCustomerNumber = 1;
+// Counting the served custo
+let servedCount = 0;
+//counting the missed served
+let missedCount =0;
+//Lives left(3)
+let lives = LIVES;
+//Traker kung win o loss
+let gameComplete = false;
+let gameOver = false;
+//Tinatandaan yung timer ng dumating so we can stop it later
+let arrivalTimer = null;
+
+//Connect ng js sa HTML
+const street = document.getElementById("street");
+const customerList = document.getElementById("customer-list");
+const emptyLine = document.getElementById("empty-line");
+const servedCountText = document.getElementById("served-count");
+const waitingCountText = document.getElementById("waiting-count");
+const livesBox = document.getElementById("lives");
+const nextCustomerBox = document.getElementById("next-customer");
+const activityMessage = document.getElementById("activity-message");
+const completionMessage = document.getElementById("completion-message");
+const completionSummary = document.getElementById("completion-summary");
+const achievementBadge = document.getElementById("achievement-badge");
+const gameOverMessage = document.getElementById("gameover-message");
+const drinkMenu = document.getElementById("drink-menu");
+const restartButton = document.getElementById("restart-button");
+
+//function
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if(className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+//Searching flavor
+function findFlavor(name) {
+  for (let i = 0; i < FLAVORS.length; i++ ) {
+    if (FLAVORS[i].name === name) return FLAVORS[i];
+  }
+}
+
+//balik ng random item
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function handledCount() {
+  return servedCount + missedCount;
+
+}
+
+// Create customer
+function makeCustomer() {
+  const gender = Math.random() < 0.5 ? "male" : "female";
+  const rushing = Math.random() < RUSH_CHANCE;
+  const patience = rushing ? RUSH_PATIENCE_MS : NORMAL_PATIENCE_MS;
+
+  const customer = {
+    number: nextCustomerNumber,
+    flavor: pick(FLAVORS).name,
+    rushing: rushing,
+    patience: patience,
+    timeLeft: patience,       
+    side: pick(SIDES),         
+    avatar: {
+      gender: gender,
+      hairStyle: gender === "male" ? "short" : pick(["long", "bob"]),
+      skin: pick(SKIN_TONES),
+      hair: pick(HAIR_COLORS),
+      bg: pick(BG_COLORS),
+      shirt: pick(SHIRT_COLORS),
+      glasses: Math.random() < 0.25
+    }
+  };
+
+  nextCustomerNumber++;
+  return customer;
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";   
+// svgPart(tag, attributes) creates one SVG shape and sets its attributes (x, y, fill ...).
+function svgPart(tag, attributes) {            
+
+  const part = document.createElementNS(SVG_NS, tag);
+  for (const name in attributes) part.setAttribute(name, attributes[name]);
+  return part;
+}
+
+function makeAvatar(spec, size) {
+  const svg = svgPart("svg", { viewBox: "0 0 64 64", width: size, height: size, "aria-hidden": "true" });
+  svg.setAttribute("class", "avatar");         
+  svg.style.background = spec.bg;
+
+  if (spec.gender === "female") {               
+    const back = spec.hairStyle === "long"
+      ? "M19 28 C17 8 47 8 45 28 L47 52 L17 52 Z"
+      : "M19 28 C17 8 47 8 45 28 L45 40 C41 42 23 42 19 40 Z";
+    svg.appendChild(svgPart("path", { d: back, fill: spec.hair }));
+  }
+  svg.appendChild(svgPart("rect", { x: 27, y: 36, width: 10, height: 12, fill: spec.skin }));                      
+  svg.appendChild(svgPart("path", { d: "M6 64 C6 47 20 43 32 43 C44 43 58 47 58 64 Z", fill: spec.shirt }));      
+  svg.appendChild(svgPart("ellipse", { cx: 32, cy: 28, rx: 11, ry: 13, fill: spec.skin }));                        
+  const top = spec.gender === "male"                                                           
+    ? "M20.5 26 C19 11 45 11 43.5 26 C41 20 36 18 32 18 C28 18 23 20 20.5 26 Z"
+    : "M21 26 C21 13 43 13 43 26 C38 20 28 19 21 26 Z";
+  svg.appendChild(svgPart("path", { d: top, fill: spec.hair }));
+  svg.appendChild(svgPart("circle", { cx: 27.5, cy: 29, r: 1.5, fill: "#2b2b2b" }));                               
+  svg.appendChild(svgPart("circle", { cx: 36.5, cy: 29, r: 1.5, fill: "#2b2b2b" }));
+  svg.appendChild(svgPart("path", { d: "M28 34 Q32 37.5 36 34", fill: "none", stroke: "#2b2b2b", "stroke-width": 1.4, "stroke-linecap": "round" }));  // smile
+  if (spec.glasses) {                                                                          // glasses
+    svg.appendChild(svgPart("circle", { cx: 27.5, cy: 29, r: 4, fill: "none", stroke: "#2b2b2b", "stroke-width": 1 }));
+    svg.appendChild(svgPart("circle", { cx: 36.5, cy: 29, r: 4, fill: "none", stroke: "#2b2b2b", "stroke-width": 1 }));
+    svg.appendChild(svgPart("path", { d: "M31.5 29 H32.5", stroke: "#2b2b2b", "stroke-width": 1 }));
+  }
+  return svg;
+}
+
+function updateDisplay(newCustomerNumber = null) {
+  customerList.textContent = "";                
+  emptyLine.hidden = !customerQueue.isEmpty();    
+  let arrivingCard = null;                        
+  let arrivingSide = null;
+
+  // Loop through every customer in the queue and make one card for each.
+  for (let i = 0; i < customerQueue.size(); i++) {
+    const customer = customerQueue.customers[i];
+
+    // Create the card <li class="customer-card">. The FIRST one gets .is-next (green); rush ones get .is-rush.
+    const card = makeElement("li", "customer-card");
+    if (i === 0) card.classList.add("is-next");   
+    if (customer.rushing) card.classList.add("is-rush");
+
+    // Chat bubble with the flavor the customer wants.
+    const bubble = makeElement("span", "chat-bubble");
+    bubble.appendChild(makeElement("span", "customer-flavor", `${findFlavor(customer.flavor).emoji} ${customer.flavor}`));
+
+    // The avatar (face).
+    const person = makeElement("span", "customer-person");
+    person.appendChild(makeAvatar(customer.avatar, 52));
+
+    // Name text. Rush and Next tags are added as small spans (.rush-tag, .next-badge).
+    const name = makeElement("span", "customer-name", `Customer #${customer.number}`);
+    if (customer.rushing) name.appendChild(makeElement("span", "rush-tag", "⚡ Rush"));
+    if (i === 0) name.appendChild(makeElement("span", "next-badge", "Next"));
+
+    // Timer bar: width = time left / total patience. The fill is the colored part (.timer-fill in style.css).
+    const track = makeElement("span", "timer-track");
+    const fill = makeElement("span", "timer-fill");
+    const ratio = Math.max(0, customer.timeLeft / customer.patience);   
+    fill.style.width = `${ratio * 100}%`;
+    if (i === 0 && ratio < 0.3) fill.classList.add("is-low");           
+    track.appendChild(fill);
+
+    // Put all parts inside the card, then put the card inside the list (<ol id="customer-list"> in index.html).
+    card.append(bubble, person, name, track);    
+    customerList.appendChild(card);              
+
+    // Remember the card of the NEW customer so we can animate it below.
+    if (customer.number === newCustomerNumber) {
+      arrivingCard = card;
+      arrivingSide = customer.side;
+    }
+  }
