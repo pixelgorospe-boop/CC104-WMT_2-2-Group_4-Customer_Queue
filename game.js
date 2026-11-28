@@ -443,3 +443,61 @@ function buildDrinkMenu() {
     makeDraggable(drink, flavor);
   }
 }
+
+// Drag and drop: pindutin ang cup, i-drag, tapos bitawan sa ibabaw ng customer. Gumagana ang pointer events sa mouse at touch.
+function makeDraggable(drink, flavor) {
+  drink.addEventListener("pointerdown", function (event) {
+    if (gameComplete || gameOver) return;
+    event.preventDefault();                                    // para hindi mag-select ng text
+
+    // Sine-save kung saan hinawakan ang cup, para hindi tumalon ang cup.
+    const start = drink.getBoundingClientRect();
+    const offsetX = event.clientX - start.left;
+    const offsetY = event.clientY - start.top;
+
+    // Ang ghost ay kopya ng cup na sumusunod sa pointer. style.css: .drag-ghost
+    const ghost = drink.cloneNode(true);
+    ghost.classList.add("drag-ghost");
+    ghost.style.width = `${start.width}px`;
+    ghost.style.left = `${start.left}px`;
+    ghost.style.top = `${start.top}px`;
+    document.body.appendChild(ghost);
+    drink.classList.add("is-picked");                          // lumalabo yung orihinal na cup sa menu
+    document.body.classList.add("is-dragging");
+    markDropTargets(true);
+
+    function onMove(moveEvent) {                               // tumatakbo habang gumagalaw ang pointer
+      ghost.style.left = `${moveEvent.clientX - offsetX}px`;
+      ghost.style.top = `${moveEvent.clientY - offsetY}px`;
+    }
+
+    function finish(upEvent, dropped) {                        // isang beses lang tumatakbo pag tapos na ang drag
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+      markDropTargets(false);
+      document.body.classList.remove("is-dragging");
+      drink.classList.remove("is-picked");
+
+      if (dropped) {
+        const handled = dropDrink(upEvent.clientX, upEvent.clientY, flavor);
+        if (handled) {
+          ghost.remove();                                      // nagamit ang drop, tanggalin ang ghost
+          return;
+        }
+      }
+      ghost.classList.add("is-returning");                     // maling drop: ibabalik ang cup sa menu
+      const home = drink.getBoundingClientRect();
+      ghost.style.left = `${home.left}px`;
+      ghost.style.top = `${home.top}px`;
+      setTimeout(function () { ghost.remove(); }, 260);
+    }
+
+    function onUp(upEvent) { finish(upEvent, true); }
+    function onCancel(cancelEvent) { finish(cancelEvent, false); }
+
+    window.addEventListener("pointermove", onMove);            // sa buong window nakikinig
+    window.addEventListener("pointerup", onUp);                // kasi pwedeng lumabas ang pointer sa cup
+    window.addEventListener("pointercancel", onCancel);
+  });
+}
