@@ -423,3 +423,23 @@ function customerLeavesAngry() {
   updateDisplay();
   scheduleArrival(ARRIVAL_MS);
 }
+
+// ---- 11. DRINK MENU AND DRAGGING ----
+// Gumagawa ng isang draggable na cup para sa bawat flavor. Konektado sa index.html: id="drink-menu"
+// Konektado sa style.css: .drink, .cup-lid, .cup-body, .drink-label, at yung --shake color variable
+function buildDrinkMenu() {
+  drinkMenu.textContent = "";
+  for (let i = 0; i < FLAVORS.length; i++) {
+    const flavor = FLAVORS[i];
+    const drink = makeElement("div", "drink");
+    drink.style.setProperty("--shake", flavor.color);
+    drink.setAttribute("aria-label", `${flavor.name} - drag to the first customer`);
+    drink.append(
+      makeElement("span", "cup-lid"),
+      makeElement("span", "cup-body", flavor.emoji),
+      makeElement("span", "drink-label", flavor.name.replace(" Shake", ""))
+    );
+    drinkMenu.appendChild(drink);
+    makeDraggable(drink, flavor);
+  }
+}
