@@ -66,6 +66,12 @@ const FLAVORS = [
   { name: "Melon Shake",      emoji: "🍈", color: "#b6e8b0" }
 ];
 
+// Avatar colors. Each customer gets a random mix, like a profile picture.
+const SKIN_TONES = ["#ffdbac", "#f5d0b0", "#e8b48a", "#c68642", "#8d5524"];
+const HAIR_COLORS = ["#2b1d16", "#5a3825", "#8b4a2b", "#d4a017", "#1c1c1c", "#7b2d26"];
+const BG_COLORS = ["#4f9d8f", "#e57373", "#7986cb", "#f6a04d", "#ba68c8", "#64b5f6", "#81c784", "#f06292"];
+const SHIRT_COLORS = ["#2f4858", "#f2f2f2", "#d1495b", "#edae49", "#00798c", "#66a182", "#8e5572", "#30638e"];
+
 // YUNG VARIABLES NA PWEDE MAGALAW HABANG NILALARO
 const customerQueue = new Queue();
 //Tinitigna niya yung mga customer num, increement 1 kada customer
