@@ -277,3 +277,15 @@ function updateDisplay(newCustomerNumber = null) {
   for (let i = 0; i < LIVES; i++) {
     livesBox.appendChild(makeElement("span", i < lives ? "heart" : "heart lost", "❤️"));
   }
+
+  // E. Mga counter, drink menu, at yung mga message pag tapos na ang laro.
+  servedCountText.textContent = `${servedCount} / ${GOAL}`;
+  waitingCountText.textContent = customerQueue.size();
+  drinkMenu.classList.toggle("is-disabled", gameComplete || gameOver);   // true = nilalagay ang class, false = tinatanggal
+  completionSummary.textContent = `You served ${servedCount} of ${GOAL} customers and kept ${lives} ${lives === 1 ? "heart" : "hearts"}.`;
+  achievementBadge.textContent = `${servedCount} CUSTOMERS SERVED`;
+  completionMessage.hidden = !gameComplete;       // hidden = true itatago, false ipapakita
+  gameOverMessage.hidden = !gameOver;
+
+  printQueueToConsole();
+}
