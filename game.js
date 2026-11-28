@@ -229,7 +229,7 @@ function updateDisplay(newCustomerNumber = null) {
     card.append(bubble, person, name, track);    
     customerList.appendChild(card);              
 
-    // Remember the card of the NEW customer so we can animate it below.
+    // Remember the card of the NEW customer so we can animate it below.c
     if (customer.number === newCustomerNumber) {
       arrivingCard = card;
       arrivingSide = customer.side;
