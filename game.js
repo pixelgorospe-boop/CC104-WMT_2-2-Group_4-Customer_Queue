@@ -241,7 +241,7 @@ function updateDisplay(newCustomerNumber = null) {
       arrivingSide = customer.side;
     }
   }
-  
+
  // B. Walk-in animation. Si JavaScript ang nagko-compute kung saan magsisimula ang customer, tapos CSS na ang gagalaw.
   // Konektado sa style.css: .is-arriving, --from-x, --arrive-s, --bobs, @keyframes customer-arrives
   if (arrivingCard) {
@@ -270,4 +270,10 @@ function updateDisplay(newCustomerNumber = null) {
     const timeText = makeElement("p", "next-time");        // updateTimerDisplay ang maglalagay ng laman nito
     nextCustomerBox.append(makeAvatar(nextCustomer.avatar, 56), numberText, flavorText, timeText);
     updateTimerDisplay(nextCustomer);
+  }
+   // D. Hearts: pulang heart = buhay na natitira, grey heart = buhay na nawala. style.css: .heart, .heart.lost
+  livesBox.textContent = "";
+  livesBox.setAttribute("aria-label", `${lives} of ${LIVES} lives left`);
+  for (let i = 0; i < LIVES; i++) {
+    livesBox.appendChild(makeElement("span", i < lives ? "heart" : "heart lost", "❤️"));
   }
