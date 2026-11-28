@@ -330,9 +330,9 @@ function addCustomer() {
   updateDisplay(customer.number);                              // i-redraw at sabihin kung aling card ang bago
 }
 
-// Wait `delay` milliseconds, add one customer, then schedule the next arrival.
+// Maghihintay ng `delay` milliseconds, magdadagdag ng isang customer, tapos mag-s-schedule ng susunod.
 function scheduleArrival(delay) {
-  if (arrivalTimer !== null) return;                           // an arrival is already on its way
+  if (arrivalTimer !== null) return;                           // may naghihintay nang arrival
   if (gameComplete || gameOver) return;
   if (handledCount() + customerQueue.size() >= GOAL) return;
 
@@ -343,9 +343,9 @@ function scheduleArrival(delay) {
   }, delay);
 }
 
-// ---- 9. SERVING: a drink dropped on the first customer -> serveWithDrink() -> Queue.dequeue() ----
-// The drink must match the front customer's order, so the Queue still decides who is served.
-function checkEnd() {                    // shared end-of-turn check after a customer is served or leaves
+// ---- 9. SERVING: i-drop ang drink sa unang customer -> serveWithDrink() -> dequeue() ----
+// Dapat tugma ang drink sa order ng unang customer, kaya ang queue pa rin ang nagpapasya kung sino ang mauuna.
+function checkEnd() {                    // chine-check pagkatapos ma-serve o umalis ang customer
   if (lives <= 0) {
     gameOver = true;
     activityMessage.textContent = "Out of hearts! The shift is over.";
@@ -362,22 +362,37 @@ function serveWithDrink(flavor) {
     return;
   }
 
-  const front = customerQueue.peek();                          // look at the front customer, do not remove yet
+  const front = customerQueue.peek();                          // tinitingnan lang ang una, hindi pa tinatanggal
   if (flavor.name !== front.flavor) {
     activityMessage.textContent = `Wrong drink! Customer #${front.number} ordered ${front.flavor}, not ${flavor.name}.`;
-    nextCustomerBox.classList.remove("is-wrong");              // CONNECTS TO style.css: .next-customer.is-wrong (shake)
-    void nextCustomerBox.offsetWidth;                          // reading offsetWidth makes the browser restart the shake
+    nextCustomerBox.classList.remove("is-wrong");              // style.css: .next-customer.is-wrong (yung shake)
+    void nextCustomerBox.offsetWidth;                          // pag binasa ang offsetWidth, uulit ang shake animation
     nextCustomerBox.classList.add("is-wrong");
     printQueueToConsole();
     return;
   }
 
-  const frontCard = customerList.firstElementChild;            // right drink: the customer walks out
+  const frontCard = customerList.firstElementChild;            // tamang drink: lalakad palabas ang customer
   if (frontCard) walkOut(frontCard, false);
-  const customer = customerQueue.dequeue();                    // ...and leaves the Queue from the front
+  const customer = customerQueue.dequeue();                    // tapos tatanggalin sa unahan ng queue
   servedCount++;
   activityMessage.textContent = `Served customer #${customer.number} (${customer.flavor}).`;
   checkEnd();
   updateDisplay();
   scheduleArrival(ARRIVAL_MS);
+}
+// Walk-out animation: kinokopya ang card, nilalagay sa ibabaw ng street sa parehong pwesto, at CSS ang
+// magpapalabas nito papuntang kaliwa. Hindi ginagalaw ang totoong queue. Gumagamit ng style.css: .is-leaving, .is-angry
+function walkOut(card, angry) {
+  const cardBox = card.getBoundingClientRect();
+  const streetBox = street.getBoundingClientRect();
+  const ghost = card.cloneNode(true);                          // kopya ng card
+  ghost.classList.remove("is-arriving", "is-next", "drop-ready");
+  ghost.classList.add("is-leaving");
+  if (angry) ghost.classList.add("is-angry");
+  ghost.style.left = `${cardBox.left - streetBox.left - street.clientLeft}px`;
+  ghost.style.top = `${cardBox.top - streetBox.top - street.clientTop}px`;
+  ghost.style.width = `${cardBox.width}px`;
+  street.appendChild(ghost);
+  setTimeout(function () { ghost.remove(); }, LEAVE_MS);       // buburahin ang kopya pagtapos ng animation
 }
