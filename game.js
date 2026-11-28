@@ -308,3 +308,24 @@ function updateTimerDisplay(front) {
     timeText.classList.toggle("is-low", ratio < 0.3);
   }
 }
+// Pang-debug: ipinapakita ang queue sa Console (pindutin ang F12).
+function printQueueToConsole() {
+  let line = "";
+  for (let i = 0; i < customerQueue.size(); i++) {
+    line = line + "#" + customerQueue.customers[i].number + " ";
+  }
+  console.log(activityMessage.textContent + " | Line (front first): " + line + "| Served: " + servedCount + "/" + GOAL + " | Lives: " + lives);
+}
+
+// ---- 8. ARRIVALS: timer ang tumatawag sa addCustomer() -> enqueue() -> updateDisplay() ----
+function addCustomer() {
+  if (gameComplete || gameOver) return;
+  if (handledCount() + customerQueue.size() >= GOAL) return;   // titigil na pag nagawa na lahat ng 10 customers
+  if (customerQueue.size() >= MAX_WAITING) return;             // puno na ang kalsada, subukan ulit sa susunod na dating
+
+  const customer = makeCustomer();
+  customerQueue.enqueue(customer);                             // ang bagong customer ay sa LIKOD ng pila pupunta
+  const rushText = customer.rushing ? " It's a rush order!" : "";
+  activityMessage.textContent = `Customer #${customer.number} walked in from the ${customer.side} and ordered ${customer.flavor}.${rushText}`;
+  updateDisplay(customer.number);                              // i-redraw at sabihin kung aling card ang bago
+}
