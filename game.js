@@ -501,3 +501,30 @@ function makeDraggable(drink, flavor) {
     window.addEventListener("pointercancel", onCancel);
   });
 }
+
+// Chine-check kung saan na-drop ang cup. Nagre-return ng true kung nagamit ang drop.
+function dropDrink(x, y, flavor) {
+  const target = document.elementFromPoint(x, y);              // yung element na nasa ilalim ng pointer
+  if (!target) return false;
+
+  const onCounter = target.closest("#next-customer");          // closest() ay chine-check ang element at mga parent niya
+  const card = target.closest(".customer-card");               // yung mga card na ginawa sa updateDisplay
+
+  if (onCounter || (card && card.classList.contains("is-next"))) {
+    serveWithDrink(flavor);                                    // na-drop sa counter o sa unang customer
+    return true;
+  }
+  if (card) {                                                  // na-drop sa customer na hindi pa una
+    activityMessage.textContent = "Wait your turn! Serve the first customer in line (FIFO).";
+    printQueueToConsole();
+    return true;
+  }
+  return false;
+}
+
+// Hina-highlight kung saan pwedeng i-drop ang cup habang nagda-drag. style.css: .drop-ready
+function markDropTargets(on) {
+  nextCustomerBox.classList.toggle("drop-ready", on);
+  const firstCard = customerList.firstElementChild;
+  if (firstCard) firstCard.classList.toggle("drop-ready", on);
+}
