@@ -396,3 +396,30 @@ function walkOut(card, angry) {
   street.appendChild(ghost);
   setTimeout(function () { ghost.remove(); }, LEAVE_MS);       // buburahin ang kopya pagtapos ng animation
 }
+
+// ---- 10. PATIENCE AND LIVES: ang unang customer lang ang may countdown ----
+// Magsisimula ang timer pag turn na nila. Pag umabot sa zero, aalis silang galit at mawawalan ka ng heart.
+function tick() {
+  if (gameComplete || gameOver) return;
+  const front = customerQueue.peek();
+  if (front === null) return;
+
+  front.timeLeft -= TICK_MS;
+  if (front.timeLeft <= 0) {
+    customerLeavesAngry();
+  } else {
+    updateTimerDisplay(front);
+  }
+}
+
+function customerLeavesAngry() {
+  const frontCard = customerList.firstElementChild;
+  if (frontCard) walkOut(frontCard, true);
+  const customer = customerQueue.dequeue();                    // sa UNAHAN din umaalis ang galit na customer
+  missedCount++;
+  lives--;
+  activityMessage.textContent = `Customer #${customer.number} got tired of waiting and left! You lost a heart.`;
+  checkEnd();
+  updateDisplay();
+  scheduleArrival(ARRIVAL_MS);
+}
