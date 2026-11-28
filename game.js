@@ -329,3 +329,55 @@ function addCustomer() {
   activityMessage.textContent = `Customer #${customer.number} walked in from the ${customer.side} and ordered ${customer.flavor}.${rushText}`;
   updateDisplay(customer.number);                              // i-redraw at sabihin kung aling card ang bago
 }
+
+// Wait `delay` milliseconds, add one customer, then schedule the next arrival.
+function scheduleArrival(delay) {
+  if (arrivalTimer !== null) return;                           // an arrival is already on its way
+  if (gameComplete || gameOver) return;
+  if (handledCount() + customerQueue.size() >= GOAL) return;
+
+  arrivalTimer = setTimeout(function () {
+    arrivalTimer = null;
+    addCustomer();
+    scheduleArrival(ARRIVAL_MS);
+  }, delay);
+}
+
+// ---- 9. SERVING: a drink dropped on the first customer -> serveWithDrink() -> Queue.dequeue() ----
+// The drink must match the front customer's order, so the Queue still decides who is served.
+function checkEnd() {                    // shared end-of-turn check after a customer is served or leaves
+  if (lives <= 0) {
+    gameOver = true;
+    activityMessage.textContent = "Out of hearts! The shift is over.";
+  } else if (handledCount() >= GOAL) {
+    gameComplete = true;
+    activityMessage.textContent = `Shift complete! You served ${servedCount} of ${GOAL} customers.`;
+  }
+}
+
+function serveWithDrink(flavor) {
+  if (gameComplete || gameOver) return;
+  if (customerQueue.isEmpty()) {
+    activityMessage.textContent = "Nobody is waiting yet. A customer will walk in soon.";
+    return;
+  }
+
+  const front = customerQueue.peek();                          // look at the front customer, do not remove yet
+  if (flavor.name !== front.flavor) {
+    activityMessage.textContent = `Wrong drink! Customer #${front.number} ordered ${front.flavor}, not ${flavor.name}.`;
+    nextCustomerBox.classList.remove("is-wrong");              // CONNECTS TO style.css: .next-customer.is-wrong (shake)
+    void nextCustomerBox.offsetWidth;                          // reading offsetWidth makes the browser restart the shake
+    nextCustomerBox.classList.add("is-wrong");
+    printQueueToConsole();
+    return;
+  }
+
+  const frontCard = customerList.firstElementChild;            // right drink: the customer walks out
+  if (frontCard) walkOut(frontCard, false);
+  const customer = customerQueue.dequeue();                    // ...and leaves the Queue from the front
+  servedCount++;
+  activityMessage.textContent = `Served customer #${customer.number} (${customer.flavor}).`;
+  checkEnd();
+  updateDisplay();
+  scheduleArrival(ARRIVAL_MS);
+}
