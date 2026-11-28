@@ -241,3 +241,17 @@ function updateDisplay(newCustomerNumber = null) {
       arrivingSide = customer.side;
     }
   }
+  // B. Walk-in animation. JavaScript works out the start position and hands the numbers to CSS.
+  // CONNECTS TO style.css: .is-arriving, variables --from-x --arrive-s --bobs, @keyframes customer-arrives
+  if (arrivingCard) {
+    const cardBox = arrivingCard.getBoundingClientRect();    // where the card is on the screen
+    const streetBox = street.getBoundingClientRect();
+    let distance = streetBox.left + streetBox.width / 2 - (cardBox.left + cardBox.width / 2);   // from the middle
+    if (arrivingSide === "left") distance = -(cardBox.right - streetBox.left);
+    if (arrivingSide === "right") distance = streetBox.right - cardBox.left;
+    const seconds = Math.min(1.6, Math.max(0.7, Math.abs(distance) / 500));   // longer walk, longer animation
+    arrivingCard.style.setProperty("--from-x", `${distance}px`);
+    arrivingCard.style.setProperty("--arrive-s", `${seconds}s`);
+    arrivingCard.style.setProperty("--bobs", Math.ceil(seconds / 0.25));
+    arrivingCard.classList.add("is-arriving");
+  }
