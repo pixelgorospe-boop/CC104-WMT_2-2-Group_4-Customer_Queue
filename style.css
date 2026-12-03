@@ -224,3 +224,245 @@ p { margin-top: 0; }
   gap: 10px;
   margin-bottom: 15px;
 }
+
+.drink {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 85px;
+  padding: 10px 5px;
+  background: #fff7eb;
+  border: 1px solid #f0e2ce;
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: .2s;
+}
+
+
+.drink:hover {
+  transform: translateY(-3px);
+  background: #ffedcf;
+}
+
+
+.drink.is-picked {
+  opacity: 1 !important;
+  transform: scale(1.05);
+  z-index: 100;
+  position: relative;
+  cursor: grabbing;
+  visibility: visible;
+}
+
+
+.drink-menu.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+
+.cup-lid {
+  width: 40px;
+  height: 6px;
+  background: white;
+  border: 1px solid #cdb99f;
+  border-radius: 4px;
+}
+
+
+.cup-body {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 46px;
+  background: var(--shake, #e9a23b);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+}
+
+
+.drink-label { font-size: 12px; font-weight: bold; }
+
+
+/* BUTTONS */
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+.button, .restart-button {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+
+.button-add { color: white; background: var(--green); }
+.button-serve { color: var(--brown); background: var(--orange); 
+
+
+.restart-button {
+  width: 100%;
+  margin-top: 10px;
+  color: var(--brown);
+  background: #eee5d9;
+}
+
+
+.button:hover:not(:disabled), .restart-button:hover {
+  filter: brightness(.94);
+  transform: translateY(-2px);
+}
+
+
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid #287fb4; }
+
+
+/* GAME MESSAGES */
+.activity-message, .completion-message {
+  margin-top: 15px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+
+.activity-message { background: #fff1d9; }
+.completion-message { color: #20563a; background: #e4f2e5; }
+.completion-message[hidden] { display: none; }
+.completion-message strong { font-size: 23px; }
+
+
+.achievement-badge {
+  padding: 7px 12px;
+  color: white;
+  background: var(--green);
+  border-radius: 20px;
+}
+
+
+.completion-message.gameover-message {
+  color: #7a2620;
+  background: #f8dedb;
+}
+
+
+.empty-line {
+  padding: 18px;
+  text-align: center;
+  color: #786959;
+  background: #fbf8f3;
+  border-radius: 10px;
+}
+
+
+footer {
+  padding: 18px;
+  text-align: center;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+
+/* ANIMATIONS */
+@keyframes arrive {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+
+@keyframes leave {
+  to { opacity: 0; transform: translateX(-100px); }
+}
+
+
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+
+/* MOBILE */
+@media (max-width: 720px) {
+  .top-bar { flex-direction: column; align-items: flex-start; }
+  .progress-card { width: 100%; }
+  .street { border-width: 0 14px; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* DRAG GHOST - MILK TEA FOLLOWING THE CURSOR */
+.drag-ghost {
+  position: fixed !important;
+  display: grid !important;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+
+
+  padding: 10px 5px;
+  background: #fff7eb;
+  border: 2px solid #e9a23b;
+  border-radius: 10px;
+
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+
+  z-index: 99999 !important;
+  pointer-events: none !important;
+
+
+  cursor: grabbing;
+  transform: scale(1.08);
+  transition: none !important;
+
+
+  box-shadow: 0 8px 20px #64452e55;
+}
+
+
+.drag-ghost .cup-lid {
+  display: block;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+.drag-ghost .cup-body {
+  display: grid;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+.drag-ghost .drink-label {
+  display: block;
+  color: #34291f;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+.drag-ghost.is-returning {
+  transition: left .26s ease, top .26s ease !important;
+}
+
