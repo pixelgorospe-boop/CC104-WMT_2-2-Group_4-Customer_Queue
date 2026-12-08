@@ -1,3 +1,49 @@
+# Customer Queue Challenge --- README.md
+
+> **Group note:** Complete the placeholders using your actual project.
+> Do not list functions, algorithms, screenshots, or features that are
+> not present in your finished game.
+
+## Division of README Work for 5 Members
+
+  -----------------------------------------------------------------------
+  Member                  README responsibility   Required content
+  ----------------------- ----------------------- -----------------------
+  Member 1                Project title, group    Sections 1--3
+                          members, gameplay       
+                          instructions            
+
+  Member 2                Data structures         Section 4
+
+  Member 3                Algorithms              Section 5
+
+  Member 4                Key functions           Section 6
+
+  Member 5                Launch instructions and Sections 7--8
+                          screenshots             
+  -----------------------------------------------------------------------
+
+All members should review the complete README for accuracy. This
+division is only to share the writing work; it does not replace the
+project guide's requirement that every member contribute to development
+and the group demonstration.
+
+------------------------------------------------------------------------
+
+## 1. Project Title
+
+**Customer Queue Challenge**
+
+## 2. Group Members
+
+List the names of all five group members:
+
+1.  \[Ralph Jemuel R. Gorospe\]
+2.  \[Reeven E. Diaz\]
+3.  \[James Francis E. De Guzman\]
+4.  \[Adrian C. Sibayan\]
+5.  \[Rafael M. Laceda\]
+
 # final-term-project
 
 
