@@ -124,6 +124,8 @@ function pick(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
+
+
 function handledCount() {
   return servedCount + missedCount;
 
@@ -320,7 +322,7 @@ function printQueueToConsole() {
 // ---- 8. ARRIVALS: timer ang tumatawag sa addCustomer() -> enqueue() -> updateDisplay() ----
 function addCustomer() {
   if (gameComplete || gameOver) return;
-  if (handledCount() + customerQueue.size() >= GOAL) return;   // titigil na pag nagawa na lahat ng 10 customers
+  if (servedCount >= GOAL) return;   // titigil na pag nagawa na lahat ng 10 customers
   if (customerQueue.size() >= MAX_WAITING) return;             // puno na ang kalsada, subukan ulit sa susunod na dating
 
   const customer = makeCustomer();
@@ -334,7 +336,8 @@ function addCustomer() {
 function scheduleArrival(delay) {
   if (arrivalTimer !== null) return;                           // may naghihintay nang arrival
   if (gameComplete || gameOver) return;
-  if (handledCount() + customerQueue.size() >= GOAL) return;
+// Stop scheduling arrivals after magka served ng 10 customers.
+  if (servedCount >= GOAL) return;
 
   arrivalTimer = setTimeout(function () {
     arrivalTimer = null;
@@ -349,7 +352,7 @@ function checkEnd() {                    // chine-check pagkatapos ma-serve o um
   if (lives <= 0) {
     gameOver = true;
     activityMessage.textContent = "Out of hearts! The shift is over.";
-  } else if (handledCount() >= GOAL) {
+  } else if (servedCount >= GOAL) { // Goal: servedCount is a variable, so compare servedCount >= GOAL to complete the game without missing 1o customer.
     gameComplete = true;
     activityMessage.textContent = `Shift complete! You served ${servedCount} of ${GOAL} customers.`;
   }
