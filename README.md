@@ -20,7 +20,7 @@ data structure: Queueu //DIAZ part
 
 They make FIFO because they push() customers at the back and shift() it at front.
 
-ALGORITHMS- DEGUZMAN PART
+## ALGORITHMS- DEGUZMAN PART
 
 Queue (FIFO)
 We used a queue for the waiting line, so whoever comes first gets served first. New customers go to the back using enqueue(), and the front customer is removed using dequeue(). We use peek() to check the front customer's order without removing them.
