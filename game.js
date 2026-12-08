@@ -74,7 +74,7 @@ const SHIRT_COLORS = ["#2f4858", "#f2f2f2", "#d1495b", "#edae49", "#00798c", "#6
 
 // YUNG VARIABLES NA PWEDE MAGALAW HABANG NILALARO
 const customerQueue = new Queue();
-//Tinitigna niya yung mga customer num, increement 1 kada customer
+//Tinitignan niya yung mga customer num, increement 1 kada customer
 let nextCustomerNumber = 1;
 // Counting the served custo
 let servedCount = 0;
