@@ -306,7 +306,7 @@ p { margin-top: 0; }
 
 
 .button-add { color: white; background: var(--green); }
-.button-serve { color: var(--brown); background: var(--orange); 
+.button-serve { color: var(--brown); background: var(--orange); }
 
 
 .restart-button {
