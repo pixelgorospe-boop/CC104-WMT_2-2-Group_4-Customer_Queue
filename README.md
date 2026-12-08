@@ -20,4 +20,23 @@ data structure: Queueu //DIAZ part
 
 They make FIFO because they push() customers at the back and shift() it at front.
 
+ALGORITHMS- DEGUZMAN PART
+
+Queue (FIFO)
+We used a queue for the waiting line, so whoever comes first gets served first. New customers go to the back using enqueue(), and the front customer is removed using dequeue(). We use peek() to check the front customer's order without removing them.
+
+Customer arrival
+The first customer arrives after 1 second, then another one every 4 seconds. Their drink is picked randomly, and some of them are in a rush (35% chance). Rush customers only wait 8 seconds, while normal ones wait 16. Only 6 can be in line at once, and there are 10 customers in one game.
+
+Serving
+The player drags a drink to the first customer. If it matches the order, the customer leaves the line and the score goes up. If it's wrong, they stay and a warning shows. Dropping it on someone else in line won't work because they have to wait their turn.
+
+Timer
+Only the first customer's time goes down (every 0.1 second). If it reaches zero, they leave and the player loses a heart.
+
+Win or lose
+The game is over if all 3 hearts are gone. If the player still has hearts after all 10 customers are done, the shift is complete.
+
+Searching for a flavor
+findFlavor() goes through the drink list one by one until it finds the matching name (linear search).
 
