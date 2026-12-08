@@ -40,3 +40,28 @@ The game is over if all 3 hearts are gone. If the player still has hearts after 
 Searching for a flavor
 findFlavor() goes through the drink list one by one until it finds the matching name (linear search).
 
+## 6. Key Functions 
+
+| Function name in your code | What the function does |
+| --- | --- |
+| `enqueue(customer)` | Queue method. Adds a new customer to the back of the line using `push()`. |
+| `dequeue()` | Queue method. Removes and returns the first customer in line using `shift()`, or `null` if the queue is empty. |
+| `peek()` | Queue method. Returns the first customer without removing them, or `null` if the queue is empty. |
+| `isEmpty()` | Queue method. Returns `true` if no customers are waiting. |
+| `size()` | Queue method. Returns how many customers are currently in the queue. |
+| `makeCustomer()` | Creates a customer object with a number, random flavor order, rush status, patience time, walk-in side, and random avatar look. |
+| `addCustomer()` | Creates a new customer, enqueues them, updates the activity message, and redraws the screen. It stops if the game is over, 10 customers have been made, or the line has reached the maximum of 6. |
+| `scheduleArrival(delay)` | Uses `setTimeout` to wait, call `addCustomer()`, then schedule the next arrival so customers keep coming in. |
+| `updateDisplay()` | Redraws the whole screen from the queue: customer cards, the "Next" counter box, hearts, served and waiting counts, and the win/game-over messages. It also triggers the walk-in animation for the newest customer. |
+| `updateTimerDisplay(front)` | Updates only the first customer's timer bar and "seconds left" text, so the whole screen isn't redrawn on every tick. |
+| `serveWithDrink(flavor)` | Uses `peek()` to compare the dropped drink with the first customer's order. A wrong drink shows an error and shake; a correct drink calls `dequeue()`, adds to the served count, and checks for the end. |
+| `tick()` | Runs every 100 ms through `setInterval` and lowers the first customer's patience. When it reaches zero, it calls `customerLeavesAngry()`. |
+| `customerLeavesAngry()` | Dequeues the first customer when their patience runs out, adds to the missed count, and removes one heart. |
+| `checkEnd()` | Checks after each serve or missed customer whether the player has run out of lives (game over) or handled all 10 customers (shift complete). |
+| `walkOut(card, angry)` | Plays the walk-out animation by cloning the customer's card and sliding it away, without changing the actual queue. |
+| `makeAvatar(spec, size)` | Builds a customer's SVG face from their random skin, hair, shirt, background, and glasses. |
+| `buildDrinkMenu()` | Creates one draggable cup for each flavor in the `FLAVORS` array. |
+| `makeDraggable(drink, flavor)` | Adds pointer events so a cup can be dragged and dropped on mouse or touch, and returns to the menu if dropped in the wrong place. |
+| `dropDrink(x, y, flavor)` | Checks where the cup was dropped. On the first customer or counter it calls `serveWithDrink()`; on a customer further back it shows the "Wait your turn" (FIFO) message. |
+| `restartGame()` | Resets the queue, counters, lives, and flags, redraws the screen, and starts the arrivals again. |
+
