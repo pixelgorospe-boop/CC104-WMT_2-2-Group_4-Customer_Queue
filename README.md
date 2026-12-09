@@ -9,25 +9,20 @@
   -----------------------------------------------------------------------
   Member                  README responsibility   Required content
   ----------------------- ----------------------- -----------------------
-  Member 1                Project title, group    Sections 1--3
+  Member 1                Project title, group    
                           members, gameplay       
                           instructions            
 
-  Member 2                Data structures         Section 4
+  Member 2                Data structures         
 
-  Member 3                Algorithms              Section 5
+  Member 3                Algorithms             
 
-  Member 4                Key functions           Section 6
+  Member 4                Key functions           
 
-  Member 5                Launch instructions and Sections 7--8
-                          screenshots             
+  Member 5                Launch instructions 
   -----------------------------------------------------------------------
 
-All members should review the complete README for accuracy. This
-division is only to share the writing work; it does not replace the
-project guide's requirement that every member contribute to development
-and the group demonstration.
-
+Hinati lang po namin parts pero di po kasama sa instructions.
 ------------------------------------------------------------------------
 
 ## 1. Project Title
@@ -111,7 +106,7 @@ findFlavor() goes through the drink list one by one until it finds the matching 
 | `dropDrink(x, y, flavor)` | Checks where the cup was dropped. On the first customer or counter it calls `serveWithDrink()`; on a customer further back it shows the "Wait your turn" (FIFO) message. |
 | `restartGame()` | Resets the queue, counters, lives, and flags, redraws the screen, and starts the arrivals again. |
 
-# Launch instructions and Sections // Laceda
+# Launch instructions  // Laceda
 
 #7. Launch Instructions
 Open the project folder.
@@ -120,38 +115,9 @@ Open index.html in a web browser (double-click it, or right-click and choose Ope
 
 No installation or server is required. Make sure style.css and game.js stay in the same folder as index.html.
 
-#8 Screenshots
-
--   **Screenshot 1:** \[screenshot of the game interface.\]
--   **Screenshot 2:** \[screenshot showing the waiting queue
-    and customer queue numbers.\]
--   **Screenshot 3:** \[showing the next customer or
-    serving operation.\]
--   **Screenshot 4:** \[screenshot showing the completion state
-    after the target is reached.\]
-
 -----------------------------------------------------------------------
 
-## README Completion Check
 
--   [ ] Project title is included.
--   [ ] All group members are listed.
--   [ ] Gameplay instructions are included.
--   [ ] Queue data structure and its operations are explained.
--   [ ] Algorithms are explained.
--   [ ] Actual key functions are listed and explained.
--   [ ] Local launch instructions are included.
--   [ ] Screenshots of the game are included.
-
-## Important
-
-This README checklist follows the documentation items listed in the
-term-project guide. The guide separately requires a public GitHub
-repository containing organized, complete source code; a functional
-browser game that runs locally by opening `index.html`; a printed
-document and `README.md`; and a YouTube group demonstration with
-participation by every member. The README does not replace those other
-submission requirements.
 
 
 
