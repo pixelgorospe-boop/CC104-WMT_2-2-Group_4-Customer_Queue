@@ -117,7 +117,3 @@ No installation or server is required. Make sure style.css and game.js stay in t
 
 -----------------------------------------------------------------------
 
-
-
-
-
