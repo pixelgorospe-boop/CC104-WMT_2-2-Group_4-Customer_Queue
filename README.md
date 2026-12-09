@@ -81,7 +81,7 @@ The game is over if all 3 hearts are gone. If the player still has hearts after 
 Searching for a flavor
 findFlavor() goes through the drink list one by one until it finds the matching name (linear search).
 
-## 6. Key Functions 
+## 6. Key Functions - Sibayan
 
 | Function name in your code | What the function does |
 | --- | --- |
