@@ -27,7 +27,7 @@ Hinati lang po namin parts pero di po kasama sa instructions.
 
 ## 1. Project Title
 
-**Customer Queue Challenge**
+**CUSTOMER SHAKE**
 
 ## 2. Group Members
 
