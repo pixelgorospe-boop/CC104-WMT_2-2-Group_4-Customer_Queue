@@ -97,3 +97,34 @@ No installation or server is required. Make sure style.css and game.js stay in t
 
 -----------------------------------------------------------------------
 
+GAME OBJECTIVE
+Objective: Customers line up in-front of the shake shop, and must be served in chronological order(First in, First out). Each customer has allotted time to be served or else they will leave the line. The player needs to drag the drink to the customer to  be served. The game will end if 10 customers are served.
+
+Feature:
+Customers walk into the queue on their own.
+Serve the customer at the front of the line first.
+Make the exact shake they ordered (like an Avocado Shake).
+Serve before the patience bar runs out.
+Missing an order costs you 1 life (you have 3).
+The shift will end if the player either loses 3 hearts or finishes all 10 customers to win, then hit restart to play again.
+
+How to Play
+Open index.html in a web browser (see Launch Instructions).
+Customers walk into the shop on their own and join the back of the line. The Waiting counter shows how many are in line.
+The customer at the front of the line appears at the counter with their drink order and a patience timer.
+Find the cup in the Drink menu that matches the order. Click and drag it onto the first customer or the counter.
+Correct drink: the customer is served and leaves the line, and the next customer moves up to the counter.
+Customer's time runs out: they leave without a shake and you lose one heart.
+Watch out for rush customers (⚡), who lose patience faster. Serve them quickly!
+Always serve the customer at the front of the line. This is the FIFO rule: First In, First Out.
+Win: serve 10 customers before you run out of hearts.
+Lose: lose all 3 hearts and the shift is over.
+Press Restart game at any time to start over.
+
+Technologies
+
+HTML, CSS and JavaScript only. No backend, database, or internet connection is needed.
+
+
+
+
